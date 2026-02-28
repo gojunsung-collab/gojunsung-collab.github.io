@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Developer Profile - ABC Logistics</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        color: #f0f0f0;
+        /* Animated gradient background */
+        background: linear-gradient(270deg, #121212, #1f2a38, #14202b);
+        background-size: 600% 600%;
+        animation: gradientBG 20s ease infinite;
+        position: relative;
+    }
+
+    /* Spotlight overlay */
+    #mouseLight {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 200px;
+        height: 200px;
+        pointer-events: none;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%);
+        transform: translate(-50%, -50%);
+        transition: top 0.05s, left 0.05s;
+        z-index: 1000;
+    }
+
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    nav {
+        background: linear-gradient(90deg, #1f2a38, #14202b);
+        padding: 15px 40px;
+        display: flex;
+        gap: 20px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    nav a {
+        color: #f0f0f0;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    nav a:hover {
+        color: #00c3ff;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #00c3ff;
+        margin-bottom: 30px;
+    }
+
+    .card {
+        background: rgba(31, 42, 56, 0.85);
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+        color: #00c3ff;
+        margin-bottom: 15px;
+    }
+
+    p, li {
+        line-height: 1.6;
+    }
+
+    ul, ol {
+        padding-left: 20px;
+    }
+
+    a.contact-link {
+        color: #00c3ff;
+        text-decoration: none;
+    }
+
+    a.contact-link:hover {
+        text-decoration: underline;
+    }
+
+    img.profile-photo {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        display: block;
+        margin: 15px auto 0 auto;
+        box-shadow: 0 4px 15px rgba(0, 195, 255, 0.4);
+        object-fit: cover;
+    }
+
+    li:hover { color: #00c3ff; transition: 0.3s; }
+
+    @media (max-width: 600px) {
+        img.profile-photo {
+            width: 150px;
+            height: 150px;
+        }
+        .card {
+            padding: 15px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- Spotlight div -->
+<div id="mouseLight"></div>
+
+<nav>
+    <a href="index.html">Dashboard</a>
+    <a href="about.html">Developer Profile</a>
+</nav>
+
+<div class="container">
+    <h1>Developer Profile</h1>
+
+    <div class="card">
+        <h2>About Me</h2>
+        <p>Hello! I am <strong>Daniel Lee</strong>, the developer of this Warehouse Command Center.</p>
+        <p>I specialize in creating interactive web applications using HTML, CSS, JavaScript, and libraries like Chart.js.</p>
+        <p>I am a graduate of <strong>Simon Fraser University</strong> with a degree in Computer Science.</p>
+        <img class="profile-photo" src="photovc.png" alt="Profile photo of Daniel Lee">
+    </div>
+
+    <div class="card">
+        <h2>Skills</h2>
+        <ul>
+            <li>HTML / CSS / JavaScript</li>
+            <li>Chart.js for Data Visualization</li>
+            <li>LocalStorage & Browser-based Applications</li>
+            <li>Responsive Web Design</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Projects</h2>
+        <ol>
+            <li>Warehouse Inventory Dashboard</li>
+            <li>Student Grade Tracker</li>
+            <li>Personal Portfolio Website</li>
+        </ol>
+    </div>
+
+    <div class="card">
+        <h2>Contact</h2>
+        <p>You can reach me for future work or questions:</p>
+        <ul>
+            <li>Email: <a class="contact-link" href="mailto:daniel.email@outlook.com">daniel.email@outlook.com</a></li>
+            <li>Phone: <a class="contact-link" href="tel:+1234567890">+1 234 567 890</a></li>
+            <li>Portfolio: <a class="contact-link" href="https://www.example.com" target="_blank">www.example.com</a></li>
+        </ul>
+    </div>
+</div>
+
+<script>
+// Spotlight movement (scroll-friendly)
+const mouseLight = document.getElementById("mouseLight");
+
+document.addEventListener("mousemove", e => {
+    mouseLight.style.left = e.pageX + "px";
+    mouseLight.style.top = e.pageY + "px";
+});
+</script>
+
+</body>
+</html>
